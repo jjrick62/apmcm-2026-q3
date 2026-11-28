@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "mode": "offline_full_heat_reanalysis_not_external_confirmation",
+  "development_seeds": [3201, 3202, 3203, 3204, 3205],
+  "confirmation_seeds": [4301, 4302, 4303, 4304, 4305],
+  "knot_candidates_s": [8, 16, 32],
+  "flow_penalty": 1.0,
+  "finite_volume_span_s": 8,
+  "history_lag_s": 5,
+  "trend_scale_s": 600,
+  "a_bounds": [0.0, 0.999],
+  "fixed_delays_s": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120],
+  "affine_centers_s": [40, 60, 80],
+  "affine_slopes_s_per_m3_s": [-2, -1, 1, 2],
+  "delay_bounds_s": [0, 120],
+  "target_start_s": 152,
+  "target_end_guard_s": 32,
+  "target_stride_s": 2,
+  "minimum_coverage": 0.8,
+  "reliability": {
+    "minimum_gain_over_best_no_q": 0.05,
+    "minimum_improved_heat_fraction": 0.6666666666666666,
+    "minimum_valid_heats": 3,
+    "maximum_profile_width_s": 30,
+    "minimum_gain_over_fixed_for_flow_dependence": 0.02,
+    "minimum_nonpositive_unconstrained_slope_fold_fraction": 0.6666666666666666
+  },
+  "controlled_gate": {
+    "maximum_negative_acceptance": 0.1,
+    "minimum_accepted_positive_within_10s": 0.8,
+    "delay_tolerance_s": 10
+  },
+  "profile_near_optimal_fraction": 0.01,
+  "temporal_purge_s": 120,
+  "synthetic_duration_s": 900,
+  "cleaning": {
+    "half_window_s": 2,
+    "mad_threshold": 6,
+    "max_gap_s": 2
+  }
+}

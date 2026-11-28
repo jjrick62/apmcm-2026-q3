@@ -1,0 +1,56 @@
+{
+  "data_dir": "B/Data",
+  "output_dir": "B/output/q1_optimized",
+  "report_dir": "B/reports/q1/optimization",
+  "sample_interval_s": 0.5,
+  "ceiling": 65535.0,
+  "method": "M3",
+  "repair_order": "wavelength_first",
+  "time_half_window_s": 2.0,
+  "wavelength_half_window_nm": 1.5,
+  "threshold": 6.0,
+  "scale_floor": 1.0,
+  "relative_floor": 0.005,
+  "min_neighbors": 4,
+  "passes": 2,
+  "chunk_rows": 96,
+  "max_component_size": 9,
+  "max_time_gap_s": 2.0,
+  "max_wavelength_gap_nm": 1.5,
+  "plot_time_points": 180,
+  "plot_wavelength_points": 600,
+  "validation_seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "confirmation_seeds": [
+    2041,
+    2042,
+    2043,
+    2044,
+    2045
+  ],
+  "exclude_prior_confirmation": "B/q1/validation_exclusions.json",
+  "validation_patch_shape": [
+    80,
+    120
+  ],
+  "validation_thresholds": [
+    4.0,
+    5.0,
+    6.0
+  ],
+  "surface_method": "pchip",
+  "detector_rule": "balanced",
+  "structure_threshold": 4.0,
+  "extended_repair": true,
+  "extended_wave_nm": 4.0,
+  "extended_time_s": 4.0,
+  "extended_max_gap_s": 4.0,
+  "boundary_distance_s": 1.5,
+  "max_ratio_dispersion": 0.25,
+  "weak_fraction": 0.5
+}

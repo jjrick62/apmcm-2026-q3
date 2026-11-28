@@ -1,0 +1,119 @@
+{
+  "heats": [
+    "6B03205",
+    "6B03206",
+    "6B03270",
+    "6B03271",
+    "6C02057",
+    "6C02058",
+    "6C02059",
+    "6C02060",
+    "6C02107",
+    "6C02108"
+  ],
+  "leads": [
+    0,
+    10,
+    20,
+    30
+  ],
+  "issue_start_s": 108,
+  "seed": 17,
+  "fold_parameters": {
+    "6B03205": {
+      "fixed": 33.0,
+      "volume": 198.0
+    },
+    "6B03206": {
+      "fixed": 28.0,
+      "volume": 163.0
+    },
+    "6B03270": {
+      "fixed": 34.0,
+      "volume": 199.0
+    },
+    "6B03271": {
+      "fixed": 34.0,
+      "volume": 199.0
+    },
+    "6C02057": {
+      "fixed": 38.0,
+      "volume": 198.0
+    },
+    "6C02058": {
+      "fixed": 34.0,
+      "volume": 198.0
+    },
+    "6C02059": {
+      "fixed": 34.0,
+      "volume": 199.0
+    },
+    "6C02060": {
+      "fixed": 34.0,
+      "volume": 199.0
+    },
+    "6C02107": {
+      "fixed": 38.0,
+      "volume": 237.0
+    },
+    "6C02108": {
+      "fixed": 36.0,
+      "volume": 199.0
+    }
+  },
+  "source_sha256": {
+    "6B03205": "8c73aaefadb9c8d8c3f83b193d9b4583dcfdfb239446c69b7eacd4120820783c",
+    "6B03206": "6a0558bcf4d02316e805fd566d441a21ff14f8c151d09dffc5a786608cf84c46",
+    "6B03270": "f8e48e3dfa90b6b4031746781913e85cfe07c7ad5c69c049f027163a141b9a54",
+    "6B03271": "ecf62c1c46a0ef94a6151d86f66e7c44b2a6005337c7d84735debcffed7a619a",
+    "6C02057": "f8b4e18a408a61bf1fed4303f9554ae1d4aec0a643da076cc1ddffe89a1a5d59",
+    "6C02058": "06da7f31ab390489a3efecd0b9047c4851ebfee12a09e86a284ba59fb178940e",
+    "6C02059": "c86b2a668c62e3089249e4e1b9ffd284351919c2a244c11ef86ed89ed5febba5",
+    "6C02060": "f135704ec92aa9418ae3d8c03b7c31ef4af27976b35fabf8430c5a8cdbfd0072",
+    "6C02107": "30e817ac542c4ca852730c9c39ea72eea39199c7750acdb24fd5d8e9305cfb56",
+    "6C02108": "06d915ba1c186da76b60a110bddf51b9a52944f623ad9e55eef02bc40cd4d90e"
+  },
+  "fold_configurations": {
+    "6B03205": {
+      "width": 32,
+      "epochs": 560
+    },
+    "6B03206": {
+      "width": 64,
+      "epochs": 480
+    },
+    "6B03270": {
+      "width": 32,
+      "epochs": 480
+    },
+    "6B03271": {
+      "width": 32,
+      "epochs": 560
+    },
+    "6C02057": {
+      "width": 64,
+      "epochs": 240
+    },
+    "6C02058": {
+      "width": 64,
+      "epochs": 880
+    },
+    "6C02059": {
+      "width": 32,
+      "epochs": 560
+    },
+    "6C02060": {
+      "width": 32,
+      "epochs": 320
+    },
+    "6C02107": {
+      "width": 64,
+      "epochs": 560
+    },
+    "6C02108": {
+      "width": 32,
+      "epochs": 560
+    }
+  },
+  "q2_sha256": "232433ff7d08614671eaccacf8868e46a557984e173735422bd1a25ec46ee937"
+}

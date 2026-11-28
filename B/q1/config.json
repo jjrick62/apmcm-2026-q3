@@ -1,0 +1,46 @@
+{
+  "data_dir": "B/Data",
+  "output_dir": "B/output/q1",
+  "report_dir": "B/reports/q1/baseline",
+  "sample_interval_s": 0.5,
+  "ceiling": 65535.0,
+  "method": "M1",
+  "repair_order": "time_first",
+  "time_half_window_s": 2.0,
+  "wavelength_half_window_nm": 1.5,
+  "threshold": 5.0,
+  "scale_floor": 1.0,
+  "relative_floor": 0.005,
+  "min_neighbors": 4,
+  "passes": 2,
+  "chunk_rows": 96,
+  "max_component_size": 9,
+  "max_time_gap_s": 2.0,
+  "max_wavelength_gap_nm": 1.5,
+  "plot_time_points": 180,
+  "plot_wavelength_points": 600,
+  "validation_seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "confirmation_seeds": [
+    2041,
+    2042,
+    2043,
+    2044,
+    2045
+  ],
+  "exclude_prior_confirmation": "B/q1/validation_exclusions.json",
+  "validation_patch_shape": [
+    80,
+    120
+  ],
+  "validation_thresholds": [
+    4.0,
+    5.0,
+    6.0
+  ]
+}

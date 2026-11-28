@@ -1,0 +1,16 @@
+experiment,model,reference,metric,difference,lo,hi,heats_improved
+matrix,old_volume__physical32,old_volume__dual32,CO_mae,-0.32566922047281305,-1.6477789592384877,0.9364662116883816,6
+matrix,old_volume__physical32,old_volume__dual32,CO2_mae,-0.1952127277350675,-0.7760381263433793,0.3767937366531043,6
+matrix,old_volume__physical32,old_volume__dual32,relative_mae_mean,-0.05781387852293378,-0.21757916519559992,0.10332067663295202,5
+long,full_budget_affine_spread,full_budget_old_volume,CO_mae,0.042999335683102304,-0.6143212246871996,0.8872158908001356,6
+long,full_budget_affine_spread,full_budget_old_volume,CO2_mae,-0.28559859675614,-0.5250872708102908,-0.060878174741527014,7
+long,full_budget_affine_spread,full_budget_old_volume,relative_mae_mean,-0.06403975508657132,-0.1616634207495701,0.0498592729057669,9
+long,full_budget_affine_spread,full_budget_equal_fusion,CO_mae,0.1174936774899185,-0.6200969392520782,0.8976324270798991,5
+long,full_budget_affine_spread,full_budget_equal_fusion,CO2_mae,-0.08983263694076676,-0.31893047246060063,0.15128553287036894,6
+long,full_budget_affine_spread,full_budget_equal_fusion,relative_mae_mean,-0.012646599373865614,-0.10271607312678986,0.10369865017897814,7
+long,full_budget_affine_spread,full_budget_instant_155,CO_mae,0.1268451563926376,-0.2937523781612042,0.6526680200772479,5
+long,full_budget_affine_spread,full_budget_instant_155,CO2_mae,-0.177461817684404,-0.5598409230373428,0.20747030532233404,6
+long,full_budget_affine_spread,full_budget_instant_155,relative_mae_mean,-0.032710874276051474,-0.1490188571496124,0.09827235145608143,7
+long,instant_155__physical32,full_budget_instant_155,CO_mae,0.34260683294557687,-0.06410454647726489,0.8161132712957495,4
+long,instant_155__physical32,full_budget_instant_155,CO2_mae,-0.013985124617446065,-0.2147891808326871,0.18166829327561232,4
+long,instant_155__physical32,full_budget_instant_155,relative_mae_mean,0.028435549737553793,-0.031974614962090864,0.09435474694686447,4

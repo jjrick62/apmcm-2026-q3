@@ -1,0 +1,145 @@
+{
+  "schema": "q2-cumulative-oxygen-delay-v1",
+  "theta_m3": 151.12672712624894,
+  "q_ref_m3_s": 5.0,
+  "tau_ref_s": 30.225345425249788,
+  "gamma": 1.0,
+  "equation": "integral_[r(t)]^t q(u) du = theta_m3",
+  "constant_flow_equation": "tau(q) = theta_m3 / q",
+  "causality": "source_time uses only oxygen history up to output time",
+  "status": "frozen_validated_conditional_sharp_response_onset_model",
+  "created_date": "2026-11-27",
+  "inputs": {
+    "oxygen": "cumulative oxygen / oxygen flow q(t)",
+    "calibration_target": "independently localized CO+CO2 response onsets",
+    "spectral_data_used_in_main_model": false
+  },
+  "spectral_usage": "not used for event selection, parameter fitting, or delay computation; literature comparison only",
+  "parameter_meaning": {
+    "theta_m3": "effective cumulative oxygen throughput, not a measured duct geometric volume",
+    "q_ref_m3_s": "reference scale only; not an assertion of validation coverage",
+    "tau_ref_s": "constant-flow equivalent delay at q_ref_m3_s"
+  },
+  "selection_pipeline": {
+    "oxygen_candidates": 749,
+    "oxygen_only_isolated_events": 61,
+    "forward_response_supported_events": 24,
+    "reverse_eligible_control_events": 0,
+    "sharp_identifiable_primary_events": 5,
+    "primary_heats": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057"
+    ],
+    "primary_rule": {
+      "carbon_score_min": 0.75,
+      "spread_range_s": [
+        2,
+        15
+      ],
+      "lag_range_s": [
+        5,
+        80
+      ],
+      "reverse_label_excluded": true
+    }
+  },
+  "training": {
+    "event_ids": [
+      "6B03205-001",
+      "6B03206-002",
+      "6B03270-002",
+      "6B03271-005",
+      "6C02057-012"
+    ],
+    "objective": "heat-balanced soft-L1 on independently localized event onset errors",
+    "huber_scale_s": 8.0,
+    "oxygen_reconstruction_knot_s": 8.0,
+    "seed": 20261127,
+    "bias_correction_applied": false
+  },
+  "validation": {
+    "scheme": "leave-one-heat-out; each fold fits parameters without the held-out heat",
+    "scope": "conditional onset prediction, not whole-heat off-gas prediction",
+    "metrics": {
+      "fixed": {
+        "mae_s": 13.094226355567788,
+        "rmse_s": 14.87159327701682,
+        "median_ae_s": 9.766985923680636,
+        "within_10s_fraction": 0.6
+      },
+      "volume": {
+        "mae_s": 8.507297177073161,
+        "rmse_s": 13.06317920278677,
+        "median_ae_s": 5.483609190079093,
+        "within_10s_fraction": 0.8
+      },
+      "free": {
+        "mae_s": 9.429582444094228,
+        "rmse_s": 13.333455018320766,
+        "median_ae_s": 6.376680048910771,
+        "within_10s_fraction": 0.8
+      }
+    },
+    "main_metric_retains_outlier": true,
+    "outlier_event_id": "6B03271-005",
+    "volume_mae_improvement_vs_fixed_fraction": 0.35030165616040554
+  },
+  "operating_range": {
+    "primary_post_event_flow_min_m3_s": 3.3998412698412706,
+    "primary_post_event_flow_max_m3_s": 4.688749999999999,
+    "flow_table_outside_this_range_is_extrapolation": true,
+    "variable_flow_rule": "use the full integral equation; do not substitute a time-varying q into theta/q",
+    "insufficient_history": "return NaN rather than extrapolate",
+    "zero_flow": "delay is an interval; API returns explicit earliest/latest endpoints"
+  },
+  "sensitivity": {
+    "bootstrap_replicates": 500,
+    "bootstrap_tau_percentiles_s": {
+      "2.5": 12.291220290022302,
+      "25": 26.520231229544695,
+      "50": 30.439072931351436,
+      "75": 32.271810165491324,
+      "97.5": 34.29791731409572
+    },
+    "bootstrap_note": "five-heat resampling stability, not a calibrated confidence interval",
+    "semi_synthetic_scenarios": 6,
+    "semi_synthetic_eligible_fraction": 0.6666666666666666,
+    "semi_synthetic_delay_bias_s": 4.554231341069425,
+    "semi_synthetic_tau_mae_s": 3.140335743201856
+  },
+  "limitations": [
+    "Five events from five heats support a conditional sharp-onset model, not a universal whole-heat law.",
+    "Event annotations are internal references, not externally instrumented ground truth.",
+    "Semi-synthetic recovery shows possible positive onset/parameter bias; no bias correction was applied.",
+    "Five-heat resampling percentiles are stability diagnostics, not calibrated confidence intervals.",
+    "Model-family and threshold selection used the same small event collection; validation is not an external test.",
+    "CO+CO2 concentration is not total off-gas flow; total gas flow and duct geometry were unavailable.",
+    "The estimated onset delay is effective transport/measurement timing and cannot be separated into all physical components.",
+    "The delivered Q2 oxygen reconstruction is offline; real-time Q3 use requires a causal oxygen-flow input."
+  ],
+  "reproducibility": {
+    "unit_tests_passed": 17,
+    "finalize_command": "python analysis/q2_finalize_delay.py",
+    "test_command": "python -m unittest discover -s src/q2 -p 'test_*.py' -v",
+    "source_results": [
+      "results/models/q2_sharp_arrival_law.json",
+      "results/models/q2_delay_sensitivity_summary.json",
+      "results/tables/q2_sharp_arrival_events.csv",
+      "results/tables/q2_sharp_arrival_loo.csv",
+      "results/tables/q2_sharp_threshold_sensitivity.csv",
+      "results/tables/q2_sharp_oxygen_knot_sensitivity.csv",
+      "results/tables/q2_sharp_heat_bootstrap.csv",
+      "results/tables/q2_semi_synthetic_event_recovery.csv",
+      "results/tables/q2_semi_synthetic_scenarios.csv"
+    ]
+  },
+  "references": [
+    "https://www.sciencedirect.com/science/article/pii/S030626191400316X",
+    "https://www.mdpi.com/2076-3417/16/6/3059",
+    "https://esajournals.onlinelibrary.wiley.com/doi/10.1002/ecm.1557",
+    "https://digitallibrary.un.org/record/586889/files/%5BE_%5DECE_TRANS_WP.29_GRPE_2007_5-EN.pdf"
+  ]
+}
